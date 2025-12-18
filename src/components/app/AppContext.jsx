@@ -1,5 +1,5 @@
-import { UserContext } from "./userContext";
-import { PageContext } from "./pageContext";
+import { UserContext } from "contexts/userContext";
+import { PageContext } from "contexts/pageContext";
 
 export const AppContext = ({
   children,

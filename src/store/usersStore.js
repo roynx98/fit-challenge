@@ -1,4 +1,4 @@
-import { DEFAULT_CHALLENGES, DEFAULT_USERS } from "./constants";
+import { DEFAULT_USERS } from "./constants";
 
 const LOCAL_STORAGE_KEY = "users_data";
 let users = [];
@@ -14,6 +14,16 @@ export const usersStore = {
   getSnapshot() {
     return users;
   },
+  handlers: {
+    increasePoints(userId, points) {
+      const user = users.find((user) => user.id === userId)
+      user.points += points;
+      users = [...users];
+
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(users));
+      emitChange();
+    }
+  }
 };
 
 function emitChange() {
@@ -22,17 +32,21 @@ function emitChange() {
   }
 }
 
+function syncUsers() {
+  users = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY));
+  emitChange();
+}
+
 function initializeUsers() {
   if (!localStorage.getItem(LOCAL_STORAGE_KEY)) {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(DEFAULT_USERS));
   }
 
-  users = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY));
-  emitChange();
+  syncUsers();
 
   window.addEventListener("storage", (event) => {
     if (event.key === LOCAL_STORAGE_KEY) {
-      emitChange();
+      syncUsers();
     }
   });
 }

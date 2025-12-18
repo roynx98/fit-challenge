@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { Button } from "components/common/button/Button";
 import styles from "./Challange.module.css";
 import { compose } from "utils/hocs.utils";
@@ -11,15 +10,13 @@ export const BareChallange = ({
   id,
   description,
   thumbnail,
-  joinedUsers,
+  statsByUser,
   joinChallenge,
   pageContext
 }) => {
-  const numberOfJoinedUsers = joinedUsers.length;
-  const isJoined = useMemo(
-    () => joinedUsers.includes(userId),
-    [joinedUsers, userId]
-  );
+  // Todo : memoize
+  const numberOfJoinedUsers = Object.keys(statsByUser).length;
+  const isJoined = !!statsByUser[userId];
   const { changePage } = pageContext;
 
   return (

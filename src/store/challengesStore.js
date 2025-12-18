@@ -17,18 +17,37 @@ export const challengesStore = {
   handlers: {
     joinChallenge(challengeId, userId) {
       const challengeIndex = challenges.findIndex((c) => c.id === challengeId);
-      if (challengeIndex === -1) return;
+      const challengeExists = challengeIndex !== -1;
+      if (!challengeExists) return;
 
       const challenge = challenges[challengeIndex];
-      if (!challenge.joinedUsers.includes(userId)) {
-        challenge.joinedUsers.push(userId);
-        challenge.joinedUsers = [...challenge.joinedUsers];
+      const challengeAlreadyJoined = !!challenge.statsByUser[userId];
 
-        challenges[challengeIndex] = challenge;
-        challenges = [...challenges];
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(challenges));
-        emitChange();
-      }
+      if (challengeAlreadyJoined) return;
+
+      challenge.statsByUser[userId] = challenge.targets.reduce(
+        (acc, target) => {
+          acc[target.id] = 0;
+          return acc;
+        },
+        {}
+      );
+
+      challenges = [...challenges];
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(challenges));
+      emitChange();
+    },
+    logActivity(challengeId, userId, newStats) {
+      const challengeIndex = challenges.findIndex((c) => c.id === challengeId);
+      const challengeExists = challengeIndex !== -1;
+      if (!challengeExists) return;
+
+      const challenge = challenges[challengeIndex];
+
+      challenge.statsByUser[userId] = newStats;
+      challenges = [...challenges];
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(challenges));
+      emitChange();
     },
   },
 };

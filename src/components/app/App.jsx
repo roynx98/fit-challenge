@@ -2,10 +2,10 @@ import { Home } from "components/pages/home";
 import { Challenges } from "components/pages/challenges";
 import { Leaderboard } from "components/pages/leaderboard";
 import { NavBar } from "components/common/navBar";
-import { Activity, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 
 import style from "./App.module.css";
-import { AppContext } from "contexts/appContext";
+import { AppContext } from "./AppContext";
 
 export const App = () => {
   // Use a transtions to change pages without blocking the UI, when the page content is heavy.
@@ -30,16 +30,9 @@ export const App = () => {
     <AppContext {...{ userId, setUserId, page, changePage }}>
       <NavBar />
       <div className={style.pageContainer}>
-        {/* Use Activity to mantain user's state when change pages, rendergin low proiory udateds whne the page is no active*/}
-        <Activity mode={page === "home" ? "visible" : "hidden"}>
-          <Home queryParms={queryParms} />
-        </Activity>
-        <Activity mode={page === "challenges" ? "visible" : "hidden"}>
-          <Challenges queryParms={queryParms} />
-        </Activity>
-        <Activity mode={page === "leaderboard" ? "visible" : "hidden"}>
-          <Leaderboard />
-        </Activity>
+        {page === "home" && <Home queryParms={queryParms} />}
+        {page === "challenges" && <Challenges queryParms={queryParms} />}
+        {page === "leaderboard" && <Leaderboard />}
       </div>
     </AppContext>
   );

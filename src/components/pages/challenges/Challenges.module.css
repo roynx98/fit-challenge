@@ -1,0 +1,9 @@
+.widgetsContainer {
+  display: flex;
+  flex-direction: row;
+}
+
+.standloneWidgets {
+  display: flex;
+  flex-direction: row;
+}

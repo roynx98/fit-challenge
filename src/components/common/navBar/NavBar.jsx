@@ -23,8 +23,6 @@ export const NavBarBare = ({ usersData, userContext, pageContext }) => {
       <div className={style.navLinks}>
         <span onClick={() => changePage("home")}>Home</span>
 
-        <span onClick={() => changePage("challenges")}>My Challenges</span>
-
         <span onClick={() => changePage("leaderboard")}>Leaderboard</span>
       </div>
 
