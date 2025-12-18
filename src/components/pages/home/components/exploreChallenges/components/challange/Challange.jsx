@@ -5,19 +5,16 @@ import { withUse } from "hocs/withUse";
 import { PageContext } from "contexts/pageContext";
 
 export const BareChallange = ({
-  name,
   userId,
-  id,
-  description,
-  thumbnail,
-  statsByUser,
+  challengeData,
   joinChallenge,
-  pageContext
+  pageContext,
 }) => {
-  // Todo : memoize
+  const { id, name, description, thumbnail, statsByUser, difficulty, dueDate } =
+    challengeData;
+  const { changePage } = pageContext;
   const numberOfJoinedUsers = Object.keys(statsByUser).length;
   const isJoined = !!statsByUser[userId];
-  const { changePage } = pageContext;
 
   return (
     <div
@@ -25,12 +22,28 @@ export const BareChallange = ({
       style={{ backgroundImage: `url(${thumbnail})` }}
     >
       <div className={styles.dataContainer}>
-        <h3>{name}</h3>
-        <p>{description}</p>
-        <p>30 Days {numberOfJoinedUsers} Joined</p>
+        <p className={styles.difficulty}>{difficulty}</p>
+        <p className={styles.title}>{name}</p>
+        <p className={styles.description}>{description}</p>
+        <div className={styles.infoContainer}>
+          <span
+            className={styles.withIcon}
+            style={{ backgroundImage: "url(/icons/calendar.svg)" }}
+          >
+            {dueDate}
+          </span>
+          <span
+            className={styles.withIcon}
+            style={{ backgroundImage: "url(/icons/users.svg)" }}
+          >
+            {numberOfJoinedUsers} Joined
+          </span>
+        </div>
 
         {isJoined ? (
-          <Button onClick={() => changePage("challenges", { challengeId: id })}>Go to Challenge</Button>
+          <Button onClick={() => changePage("challenges", { challengeId: id })}>
+            Go to Challenge
+          </Button>
         ) : (
           <Button onClick={() => joinChallenge(id, userId)}>
             Join Challange
@@ -41,6 +54,6 @@ export const BareChallange = ({
   );
 };
 
-export const Challange = compose(
-  withUse(PageContext, "pageContext"),
-)(BareChallange);
+export const Challange = compose(withUse(PageContext, "pageContext"))(
+  BareChallange
+);

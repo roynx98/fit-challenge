@@ -1,0 +1,26 @@
+.container {
+  height: 400px;
+  width: 100%;
+  margin-top: 40px;
+  border-radius: 20px;
+
+  background-image: url("/public/hero.webp");
+  background-position: center;
+  background-size: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.title {
+  color: var(--primary-color);
+  font-size: 60px;
+  font-weight: 800;
+}
+
+.subtitle {
+  color: white;
+  font-size: 24px;
+  margin-top: 10px;
+}

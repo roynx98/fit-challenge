@@ -2,7 +2,7 @@ export const DEFAULT_CHALLENGES = [
   {
     id: 24243,
     name: "Couch to 5k",
-    dueDate: "2024-12-31",
+    dueDate: "10 Days",
     description: "Get ruinning in just 4 weeks",
     thumbnail: "thumbnails/challenges/5k.jpg",
     statsByUser: {},
@@ -10,7 +10,7 @@ export const DEFAULT_CHALLENGES = [
       { label: "Miles Run", id: "milesRun", unit: "ml", target: 10, caloriesPerUnit: 100 },
       { label: "Pull Ups", id: "pullUps", unit: "reps", target: 15, caloriesPerUnit: 10 },
     ],
-    dificulty: "Beginner",
+    difficulty: "Beginner",
   }
 ];
 

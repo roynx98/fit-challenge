@@ -16,11 +16,11 @@ export const ExploreChallengesBare = ({
 
   return (
     <div>
-      <h2>Explore Challenges</h2>
+      <p className={styles.title}>Explore Challenges</p>
 
       <div className={styles.container}>
         {challenges.map((challenge) => (
-          <Challange key={challenge.id} userId={userId} {...challenge} joinChallenge={joinChallenge} />
+          <Challange key={challenge.id} userId={userId} challengeData={challenge} joinChallenge={joinChallenge} />
         ))}
       </div>
     </div>
