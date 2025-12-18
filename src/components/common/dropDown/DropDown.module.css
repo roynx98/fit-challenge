@@ -1,0 +1,42 @@
+.container {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  cursor: pointer;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: white;
+  box-shadow: 0 2px 5px 0 rgb(0 0 0 / 10%);
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 1000;
+  min-width: 200px;
+}
+
+.dropdownItem {
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dropdownItem:hover {
+  background-color: #f5f5f5;
+}
+
+.itemImage {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}

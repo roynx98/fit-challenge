@@ -1,56 +1,55 @@
 .container {
-    background: white;
-    height: 70px;
-    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.1);
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 30px;
+  background: white;
+  height: 70px;
+  box-shadow: 0 2px 5px 0 rgb(0 0 0 / 3%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  user-select: none;
 }
 
 .title {
-    margin-left: 50px;
-    position: relative;
-    &::before {
-        content: '';
-        display: inline-block;
-        width: 40px;
-        height: 40px;
-        background-image: url("/public/logos/fit.svg");
-        background-position: center;
-        background-size: cover;
-        position: absolute;
-        top: -7px;
-        left: -45px;
-    }
-}
-
-.userButton {
-    width: 50px;
-    height: 50px;
-    border-radius: 100px;
+  margin-left: 50px;
+  position: relative;
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-image: url("/public/logos/fit.svg");
+    background-position: center;
     background-size: cover;
-    background-color: #E0E0E0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    color: white;
-    cursor: pointer;
+    position: absolute;
+    top: -7px;
+    left: -45px;
+  }
 }
 
-.dropdown {
-    position: absolute;
-    top: 70px;
-    right: 30px;
-    background: white;
-    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    overflow: hidden;
-    z-index: 1000;
+.navLinks {
+  display: flex;
+  gap: 20px;
+  font-size: 18px;
+  font-weight: 500;
+
+  .selected {
+    border-bottom: 3px solid var(--primary-color);
+  }
+
+  span {
+    border-bottom: 3px solid white;
+    cursor: pointer;
+  }
+}
+
+.circleButtons {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  align-items: center;
 }
