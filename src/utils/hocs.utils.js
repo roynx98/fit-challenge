@@ -1,3 +1,5 @@
+// AI Generated Code - src/utils/hocs.utils.js
+
 /**
  * Composes multiple HOCs into a single HOC
  * @param {...Function} funcs - HOC functions to compose

@@ -1,16 +1,18 @@
 import { Button } from "components/common/button";
 import { Card } from "components/common/card";
 import { DropDown } from "components/common/dropDown";
-import { compose } from "utils/hocs.utils";
+import { compose, withProps } from "utils/hocs.utils";
 import { withStore } from "hocs/withStore";
 import { usersStore } from "store/usersStore";
 import { withUse } from "hocs/withUse";
 import { UserContext } from "contexts/userContext";
 import { useState } from "react";
+import { showToast } from "utils/toast.utils";
+import { notificationsStore } from "store/notificationsStore";
 
 import styles from "./ChallangeFriend.module.css";
 
-export const ChallangeFriendBare = ({ users, userContext }) => {
+export const ChallangeFriendBare = ({ users, userContext, userData }) => {
   const { userId } = userContext; 
   const [toUser, setToUser] = useState(null);
   const items = users
@@ -25,6 +27,8 @@ export const ChallangeFriendBare = ({ users, userContext }) => {
     }));
 
   const handleSendChallange = () => {
+    notificationsStore.handlers.addNotification(userId, toUser.id, `You have been challenged by ${userData.name}!`);
+    showToast(`You have successfully sent a challenge to ${toUser.name} !`, 'success');
     setToUser(null);
   }
 
@@ -55,4 +59,7 @@ export const ChallangeFriendBare = ({ users, userContext }) => {
 export const ChallangeFriend = compose(
   withStore(usersStore, "users"),
   withUse(UserContext, "userContext"),
+  withProps(({ users, userContext }) => ({
+    userData: users.find((user) => user.id === userContext.userId),
+  }))
 )(ChallangeFriendBare);

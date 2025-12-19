@@ -6,7 +6,7 @@ import { UserPicker } from "./components/userPicker";
 
 import style from "./NavBar.module.css";
 
-export const NavBarBare = ({ pageContext }) => {
+export const NavBarBare = ({ pageContext = {} }) => {
   const { page, changePage } = pageContext;
 
   return (

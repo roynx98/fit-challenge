@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import styles from "./DropDown.module.css";
 
-export const DropDown = ({ children, items }) => {
+export const DropDown = ({ children, items, onClose }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -9,6 +9,9 @@ export const DropDown = ({ children, items }) => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsOpen(false);
+        if (onClose) {
+          onClose();
+        }
       }
     };
 
@@ -19,7 +22,7 @@ export const DropDown = ({ children, items }) => {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -34,13 +37,16 @@ export const DropDown = ({ children, items }) => {
         <div className={styles.dropdown}>
           {items.map((item) => (
             <div
-              key={item.content}
+              key={item.content + item.id}
               className={styles.dropdownItem}
               onClick={() => {
                 if (item.onClick) {
                   item.onClick();
                 }
                 setIsOpen(false);
+                if (onClose) {
+                  onClose();
+                }
               }}
             >
               {item.image && (

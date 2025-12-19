@@ -36,4 +36,4 @@ export const App = () => {
       </div>
     </AppContext>
   );
-}
+};
