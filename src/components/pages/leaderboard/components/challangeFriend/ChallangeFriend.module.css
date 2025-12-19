@@ -1,0 +1,23 @@
+.title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.subtitle {
+  color: gray;
+  font-size: 12px;
+}
+
+.friendPicker {
+  background: #f5f5f1;
+  padding: 10px;
+  color: gray;
+  user-select: none;
+  border-radius: 100px;
+}

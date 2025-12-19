@@ -1,0 +1,23 @@
+.container {
+  display: flex;
+  padding-top: 20px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 40px;
+  font-size: 14px;
+}
+
+.leaderboardSection {
+  flex: 2;
+}
+
+.challengeFriendSection {
+  flex: 1;
+}

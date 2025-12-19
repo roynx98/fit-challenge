@@ -11,7 +11,10 @@ export const NavBarBare = ({ pageContext }) => {
 
   return (
     <div className={style.container}>
-      <h2 className={style.title}>Fit Challenge</h2>
+      <div className={style.titleWrapper}>
+        <p className={style.title}>Fit Challenge</p>
+        <span className={style.subtitle}>Made by Roy Rodriguez</span>
+      </div>
 
       <div className={style.navLinks}>
         <span

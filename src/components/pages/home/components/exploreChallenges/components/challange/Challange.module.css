@@ -1,6 +1,5 @@
 .container {
   height: 300px;
-  width: 350px;
   border-radius: 20px;
   display: flex;
   flex-direction: column;
@@ -39,6 +38,7 @@
   color: gray;
   font-weight: 500;
   font-size: 15px;
+  height: 20px;
 }
 
 .infoContainer {

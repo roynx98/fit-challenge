@@ -42,7 +42,7 @@ export const BareChallange = ({
 
         {isJoined ? (
           <Button onClick={() => changePage("challenges", { challengeId: id })}>
-            Go to Challenge
+            Log Progress
           </Button>
         ) : (
           <Button onClick={() => joinChallenge(id, userId)}>

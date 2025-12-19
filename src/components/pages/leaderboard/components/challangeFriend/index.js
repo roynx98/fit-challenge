@@ -1,0 +1,1 @@
+export { ChallangeFriend } from "./ChallangeFriend";

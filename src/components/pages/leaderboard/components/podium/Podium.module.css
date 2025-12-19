@@ -1,0 +1,120 @@
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 20px;
+}
+
+.podiumItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.rank {
+  position: absolute;
+  width: 23px;
+  height: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 50%;
+  border: solid white 2px;
+  bottom: -18px;
+}
+
+.avatarWrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  border: 4px solid transparent;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.first {
+  order: 2;
+
+  .avatarWrapper {
+    width: 120px;
+    height: 120px;
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.4);
+  }
+
+  .rank {
+    background: #ffd700;
+  }
+}
+
+.second {
+  order: 1;
+  .avatarWrapper {
+    border-color: #c0c0c0;
+  }
+  .rank {
+    background: #c0c0c0;
+  }
+}
+
+.third {
+  order: 3;
+  .avatarWrapper {
+    border-color: #cd7f32;
+  }
+  .rank {
+    background: #cd7f32;
+  }
+}
+
+.avatar {
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  background-size: cover;
+}
+
+.userName {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.userPoints {
+  font-size: 14px;
+  color: gray;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .podium {
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .podiumItem {
+    padding: 12px;
+  }
+
+  .avatarWrapper {
+    width: 80px;
+    height: 80px;
+  }
+
+  .userName {
+    font-size: 14px;
+  }
+
+  .userPoints {
+    font-size: 12px;
+  }
+}
