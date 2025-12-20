@@ -9,7 +9,7 @@ import { StatsCard } from "./components/statsCard";
 import { ScoreStatsCard } from "./components/scoreStatsCard";
 
 import styles from "./Challenges.module.css";
-import { SharedWith } from "./components/sharedWith";
+import { ShareWith } from "./components/shareWith";
 
 export const ChallengesBare = ({
   userContext,
@@ -75,7 +75,7 @@ export const ChallengesBare = ({
             stats={stats}
             userId={userId}
           />
-          <SharedWith challengeName={name} challengeProgress={challengeProgress} />
+          <ShareWith challengeName={name} challengeProgress={challengeProgress} />
         </div>
       </div>
     </div>

@@ -8,6 +8,8 @@ import { usersStore } from "store/usersStore";
 import { compose, withProps } from "utils/hocs.utils";
 import { showToast } from "utils/toast.utils";
 
+import style from "./ShareWith.module.css";
+
 export const SharedWithBare = ({ users, userContext, userData, challengeName, challengeProgress }) => {
   const { userId } = userContext;
   const items = Object.values(users)
@@ -31,13 +33,13 @@ export const SharedWithBare = ({ users, userContext, userData, challengeName, ch
   return (
     <DropDown items={items}>
       <Card>
-        <div>Shared with:</div>
+        <div className={style.label}>Shared with</div>
       </Card>
     </DropDown>
   );
 };
 
-export const SharedWith = compose(
+export const ShareWith = compose(
   withStore(usersStore, "users"),
   withUse(UserContext, "userContext"),
   withProps(({ users, userContext }) => ({

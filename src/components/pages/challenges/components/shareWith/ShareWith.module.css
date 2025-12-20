@@ -1,0 +1,10 @@
+.label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.label::before {
+  content: "";
+  display:  inline-block ;
+  font-size: 12px;
+}
