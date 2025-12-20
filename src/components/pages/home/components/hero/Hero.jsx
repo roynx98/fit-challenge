@@ -8,7 +8,7 @@ export const HeroBare = ({ currentUserData = {} }) => {
 
   return (
     <div className={styles.container}>
-      <p className={styles.title}> Ready to Sweat, {name}?</p>
+      <p className={styles.title}>Ready to Sweat, {name}?</p>
       <p className={styles.subtitle}>
         Pick a challenge and start your fitness journey today!
       </p>

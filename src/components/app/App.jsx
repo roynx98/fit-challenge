@@ -28,12 +28,12 @@ export const App = () => {
   return (
     // Use context to avoid prop drilling to pass the user.
     <AppContext {...{ userId, setUserId, page, changePage }}>
-      <NavBar />
       <div className={style.pageContainer}>
         {page === "home" && <Home queryParms={queryParms} />}
         {page === "challenges" && <Challenges queryParms={queryParms} />}
         {page === "leaderboard" && <Leaderboard />}
       </div>
+      <NavBar />
     </AppContext>
   );
 };

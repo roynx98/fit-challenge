@@ -3,3 +3,11 @@
   margin: 0 auto;
   margin-top: 60px;
 }
+
+@media (max-width: 1200px) {
+  .pageContainer {
+     margin-top: 50px;
+    padding: 0 16px;
+  }
+
+}
