@@ -1,0 +1,5 @@
+services:
+  fit-chalallenge:
+    build: .
+    ports:
+      - "3005:80"
