@@ -3,6 +3,7 @@ import styles from "./Challange.module.css";
 import { compose } from "utils/hocs.utils";
 import { withUse } from "hocs/withUse";
 import { PageContext } from "contexts/pageContext";
+import { showToast } from "utils/toast.utils";
 
 export const BareChallange = ({
   userId,
@@ -15,6 +16,11 @@ export const BareChallange = ({
   const { changePage } = pageContext;
   const numberOfJoinedUsers = Object.keys(statsByUser).length;
   const isJoined = !!statsByUser[userId];
+
+  const handleJoinChallenge = (challengeId, userId) => () => {
+    joinChallenge(challengeId, userId);
+    showToast(`You have joined ${name} challenge`, "success");
+  };
 
   return (
     <div
@@ -45,9 +51,7 @@ export const BareChallange = ({
             Log Progress
           </Button>
         ) : (
-          <Button onClick={() => joinChallenge(id, userId)}>
-            Join Challange
-          </Button>
+          <Button onClick={handleJoinChallenge(id, userId)}>Join Challange</Button>
         )}
       </div>
     </div>
