@@ -4,7 +4,8 @@ import { UserContext } from "contexts/userContext";
 
 import styles from "./Podium.module.css";
 
-export const PodiumBare = ({ topThree, currentUserId }) => {
+export const PodiumBare = ({ topThree, userContext }) => {
+  const currentUserId = userContext.userId;
   return (
     <div className={styles.podium}>
       {topThree.map((user, index) => {
@@ -35,6 +36,5 @@ export const PodiumBare = ({ topThree, currentUserId }) => {
 };
 
 export const Podium = compose(
-  withUse(UserContext, "userContext"),
-  withProps(({ userContext }) => ({ currentUserId: userContext.userId }))
+  withUse(UserContext, "userContext")
 )(PodiumBare);

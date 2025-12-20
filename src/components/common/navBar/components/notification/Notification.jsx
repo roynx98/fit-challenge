@@ -1,16 +1,12 @@
 import { DropDown } from "components/common/dropDown";
-import { compose, withProps } from "utils/hocs.utils";
-import { notificationsStore } from "store/notificationsStore";
-import { withStore } from "hocs/withStore";
-import { withUse } from "hocs/withUse";
-import { UserContext } from "contexts/userContext";
-
+import { compose } from "utils/hocs.utils";
+import { withNotifications } from "hocs/withNotifications";
 import React from "react";
 
 import style from "./Notification.module.css";
 
 export const NotificationBare = ({
-  notifications = [],
+  notifications,
   userContext,
   deleteNotificationsByUserId,
 }) => {
@@ -39,11 +35,5 @@ export const NotificationBare = ({
 };
 
 export const Notification = compose(
-  withStore(notificationsStore, "notifications"),
-  withUse(UserContext, "userContext"),
-  withProps(({ userContext, notifications }) => {
-    return {
-      notifications: notifications[userContext.userId] || [],
-    };
-  })
+  withNotifications
 )(NotificationBare);

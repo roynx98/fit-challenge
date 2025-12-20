@@ -1,0 +1,12 @@
+.name {
+  background-size: 20px;
+  background-repeat: no-repeat;
+  background-position: left center;
+  padding-left: 25px;
+}
+
+.value {
+  font-size: 23px;
+  margin-top: 5px;
+  font-weight: bold;
+}

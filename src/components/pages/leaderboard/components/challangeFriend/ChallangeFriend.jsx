@@ -15,7 +15,7 @@ import styles from "./ChallangeFriend.module.css";
 export const ChallangeFriendBare = ({ users, userContext, userData }) => {
   const { userId } = userContext; 
   const [toUser, setToUser] = useState(null);
-  const items = users
+  const items = Object.values(users)
     .filter((user) => user.id !== userId)
     .map((user) => ({
       content: user.name,
@@ -60,6 +60,6 @@ export const ChallangeFriend = compose(
   withStore(usersStore, "users"),
   withUse(UserContext, "userContext"),
   withProps(({ users, userContext }) => ({
-    userData: users.find((user) => user.id === userContext.userId),
+    userData: users[userContext.userId],
   }))
 )(ChallangeFriendBare);

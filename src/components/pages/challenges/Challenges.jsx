@@ -4,10 +4,12 @@ import { withUse } from "hocs/withUse";
 import { challengesStore } from "store/challengesStore";
 import { compose, withProps } from "utils/hocs.utils";
 import { ChallangeStats } from "./components/challangeStats";
-
-import style from "./Challenges.module.css";
 import { LogActivity } from "./components/logActivity";
-import { Card } from "components/common/card";
+import { StatsCard } from "./components/statsCard";
+import { ScoreStatsCard } from "./components/scoreStatsCard";
+
+import styles from "./Challenges.module.css";
+import { SharedWith } from "./components/sharedWith";
 
 export const ChallengesBare = ({
   userContext,
@@ -18,18 +20,43 @@ export const ChallengesBare = ({
 }) => {
   const { name, description, targets = [] } = challengeData;
   const { userId } = userContext;
+  const calories = targets.reduce(
+    (acc, target) => stats[target.id] * target.caloriesPerUnit + acc,
+    0
+  );
+  const challengeProgress = challengeData.targets.reduce((acc, current) => {
+    return (
+      acc +
+      (stats[current.id] / current.target) *
+        (1.0 / challengeData.targets.length)
+    );
+  }, 0);
 
   return (
-    <div>
-      <h1>{name}</h1>
-      <p>{description}</p>
+    <div className={styles.container}>
+      <p className={styles.title}>{name}</p>
+      <p className={styles.subtitle}>{description}</p>
 
-      <div className={style.widgetsContainer}>
-        <div>
-          <div className={style.standloneWidgets}>
-            <Card>Calores: 20</Card>
-            <Card>Rank</Card>
-            <Card>Lat activty</Card>
+      <div className={styles.widgetsContainer}>
+        <div className={styles.statsContainer}>
+          <div className={styles.standloneWidgets}>
+            <div style={{ flex: 1 }}>
+              <StatsCard
+                name="Challenge Progress"
+                value={`${Math.floor(challengeProgress * 100)}%`}
+                icon="/icons/progress.svg"
+              />
+            </div>
+            <div style={{ flex: 1 }}>
+              <StatsCard
+                name="Calories burned"
+                value={calories}
+                icon="/icons/calories.svg"
+              />
+            </div>
+            <div style={{ flex: 1 }}>
+              <ScoreStatsCard />
+            </div>
           </div>
           {targets.map((target) => (
             <ChallangeStats
@@ -40,13 +67,16 @@ export const ChallengesBare = ({
           ))}
         </div>
 
-        <LogActivity
-          targets={targets}
-          logActivity={logActivity}
-          challengeId={challengeId}
-          stats={stats}
-          userId={userId}
-        />
+        <div className={styles.logActivityContainer}>
+          <LogActivity
+            targets={targets}
+            logActivity={logActivity}
+            challengeId={challengeId}
+            stats={stats}
+            userId={userId}
+          />
+          <SharedWith challengeName={name} challengeProgress={challengeProgress} />
+        </div>
       </div>
     </div>
   );

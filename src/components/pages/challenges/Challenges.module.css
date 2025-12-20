@@ -1,9 +1,40 @@
+.container {
+  padding-top: 20px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
 .widgetsContainer {
   display: flex;
   flex-direction: row;
+  gap: 20px;
 }
 
 .standloneWidgets {
   display: flex;
   flex-direction: row;
+  gap: 20px;
+}
+
+.statsContainer {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.logActivityContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }

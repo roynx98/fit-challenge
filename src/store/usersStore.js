@@ -1,7 +1,7 @@
 import { DEFAULT_USERS } from "./constants";
 
 const LOCAL_STORAGE_KEY = "users_data";
-let users = [];
+let users = {};
 let listeners = [];
 
 export const usersStore = {
@@ -16,9 +16,9 @@ export const usersStore = {
   },
   handlers: {
     increasePoints(userId, points) {
-      const user = users.find((user) => user.id === userId)
+      const user = users[userId];
       user.points += points;
-      users = [...users];
+      users = { ...users };
 
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(users));
       emitChange();

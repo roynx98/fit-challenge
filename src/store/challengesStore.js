@@ -40,14 +40,24 @@ export const challengesStore = {
     logActivity(challengeId, userId, newStats) {
       const challengeIndex = challenges.findIndex((c) => c.id === challengeId);
       const challengeExists = challengeIndex !== -1;
-      if (!challengeExists) return;
+      let totalAdded = 0;
+      if (!challengeExists) return totalAdded;
 
       const challenge = challenges[challengeIndex];
+
+      for (const target of challenge.targets) {
+        if (newStats[target.id] > target.target) {
+          newStats[target.id] = target.target;
+        }
+        totalAdded += newStats[target.id] - challenge.statsByUser[userId][target.id];
+      }
 
       challenge.statsByUser[userId] = newStats;
       challenges = [...challenges];
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(challenges));
       emitChange();
+
+      return totalAdded;
     },
   },
 };

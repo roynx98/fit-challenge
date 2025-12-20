@@ -1,24 +1,24 @@
-import { withUse } from "hocs/withUse";
 import { compose } from "utils/hocs.utils";
-import { UserContext } from "contexts/userContext";
-import { usersStore } from "store/usersStore";
-import { withStore } from "hocs/withStore";
 import { DropDown } from "components/common/dropDown";
+import { withAllUsersData } from "hocs/withAllUsersData";
+import { withCurrentUserData } from "hocs/withCurrentUserData";
 
 import style from "./UserPicker.module.css";
 
-export const UserPickerBare = ({ usersData, userContext, changePage }) => {
-  const { setUserId } = userContext;
-  const { userId } = userContext;
-  const currentUser = usersData.find((user) => user.id === userId);
-  const items = usersData
-    .filter((user) => user.id !== currentUser.id)
+export const UserPickerBare = ({
+  changePage,
+  allUsersData,
+  currentUserData,
+  userContext,
+}) => {
+  const items = allUsersData
+    .filter((user) => user.id !== currentUserData.id)
     .map((user) => ({
       content: user.name,
       avatar: user.avatar,
       image: user.avatar,
       onClick: () => {
-        setUserId(user.id);
+        userContext.setUserId(user.id);
         changePage("home");
       },
     }));
@@ -27,13 +27,13 @@ export const UserPickerBare = ({ usersData, userContext, changePage }) => {
     <DropDown items={items}>
       <div
         className={style.container}
-        style={{ backgroundImage: `url(${currentUser.avatar})` }}
+        style={{ backgroundImage: `url(${currentUserData.avatar})` }}
       ></div>
     </DropDown>
   );
 };
 
 export const UserPicker = compose(
-  withUse(UserContext, "userContext"),
-  withStore(usersStore, "usersData")
+  withAllUsersData,
+  withCurrentUserData
 )(UserPickerBare);

@@ -1,14 +1,10 @@
 import React from "react";
-
+import { compose } from "utils/hocs.utils";
+import { withCurrentUserData } from "hocs/withCurrentUserData";
 import styles from "./Hero.module.css";
-import { compose, withProps } from "utils/hocs.utils";
-import { withUse } from "hocs/withUse";
-import { usersStore } from "store/usersStore";
-import { withStore } from "hocs/withStore";
-import { UserContext } from "contexts/userContext";
 
-export const HeroBare = ({ userData = {} }) => {
-  const { name } = userData;
+export const HeroBare = ({ currentUserData = {} }) => {
+  const { name } = currentUserData;
 
   return (
     <div className={styles.container}>
@@ -20,10 +16,4 @@ export const HeroBare = ({ userData = {} }) => {
   );
 };
 
-export const Hero = compose(
-  withStore(usersStore, "usersStore"),
-  withUse(UserContext, "userContext"),
-  withProps(({ usersStore, userContext }) => ({
-    userData: usersStore.find((user) => user.id === userContext.userId),
-  }))
-)(HeroBare);
+export const Hero = compose(withCurrentUserData)(HeroBare);

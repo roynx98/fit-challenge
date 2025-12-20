@@ -1,0 +1,41 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.statsContainer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.metricsContainer {
+  font-size: 14px;
+  display: flex;
+  gap: 20px;
+}
+
+.divider {
+  margin: 8px 0;
+  border-top: 1px solid #ccc;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.metricLabel {
+  color: #999;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.metricValue {
+  color: #000;
+  font-size: 18px;
+  font-weight: 700;
+}

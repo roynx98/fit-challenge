@@ -1,14 +1,13 @@
-import { withStore } from "hocs/withStore";
-import { usersStore } from "store/usersStore";
 import { compose } from "utils/hocs.utils";
 import { Podium } from "./components/podium/Podium";
 import { LeaderboardTable } from "./components/leaderboardTable/LeaderboardTable";
 
 import styles from "./Leaderboard.module.css";
 import { ChallangeFriend } from "./components/challangeFriend";
+import { withAllUsersData } from "hocs/withAllUsersData";
 
-export const LeaderboardBare = ({ usersData }) => {
-  const sortedUsers = [...usersData].sort((a, b) => b.points - a.points);
+export const LeaderboardBare = ({ allUsersData }) => {
+  const sortedUsers = allUsersData.sort((a, b) => b.points - a.points);
   const topThree = sortedUsers.slice(0, 3);
   const restUsers = sortedUsers.slice(3);
 
@@ -30,6 +29,6 @@ export const LeaderboardBare = ({ usersData }) => {
   );
 };
 
-export const Leaderboard = compose(withStore(usersStore, "usersData"))(
+export const Leaderboard = compose(withAllUsersData)(
   LeaderboardBare
 );
