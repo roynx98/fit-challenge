@@ -38,3 +38,60 @@
   flex-direction: column;
   gap: 16px;
 }
+
+@media (max-width: 1024px) {
+  .container {
+    padding-top: 16px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .widgetsContainer {
+    gap: 16px;
+  }
+
+  .standloneWidgets {
+    gap: 16px;
+  }
+
+  .statsContainer {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-top: 12px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .widgetsContainer {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .standloneWidgets {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .statsContainer {
+    flex: 1;
+    gap: 12px;
+  }
+
+  .logActivityContainer {
+    flex: 1;
+    gap: 12px;
+  }
+}
