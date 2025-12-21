@@ -3,6 +3,7 @@ import { withStore } from "hocs/withStore";
 import { withUse } from "hocs/withUse";
 import { challengesStore } from "store/challengesStore";
 import { compose, withProps } from "utils/hocs.utils";
+import { getUrl } from "utils/url.utils";
 import { ChallangeStats } from "./components/challangeStats";
 import { LogActivity } from "./components/logActivity";
 import { StatsCard } from "./components/statsCard";
@@ -44,14 +45,14 @@ export const ChallengesBare = ({
               <StatsCard
                 name="Challenge Progress"
                 value={`${Math.floor(challengeProgress * 100)}%`}
-                icon="/icons/progress.svg"
+                icon={getUrl("/icons/progress.svg")}
               />
             </div>
             <div style={{ flex: 1 }}>
               <StatsCard
                 name="Calories burned"
                 value={calories}
-                icon="/icons/calories.svg"
+                icon={getUrl("/icons/calories.svg")}
               />
             </div>
             <div style={{ flex: 1 }}>

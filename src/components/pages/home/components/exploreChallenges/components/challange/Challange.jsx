@@ -4,6 +4,7 @@ import { compose } from "utils/hocs.utils";
 import { withUse } from "hocs/withUse";
 import { PageContext } from "contexts/pageContext";
 import { showToast } from "utils/toast.utils";
+import { getUrl } from "utils/url.utils";
 
 export const BareChallange = ({
   userId,
@@ -34,13 +35,13 @@ export const BareChallange = ({
         <div className={styles.infoContainer}>
           <span
             className={styles.withIcon}
-            style={{ backgroundImage: "url(/icons/calendar.svg)" }}
+            style={{ backgroundImage: getUrl("/icons/calendar.svg") }}
           >
             {dueDate}
           </span>
           <span
             className={styles.withIcon}
-            style={{ backgroundImage: "url(/icons/users.svg)" }}
+            style={{ backgroundImage: getUrl("/icons/users.svg") }}
           >
             {numberOfJoinedUsers} Joined
           </span>
