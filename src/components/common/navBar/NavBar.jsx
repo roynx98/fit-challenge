@@ -16,7 +16,7 @@ export const NavBarBare = ({ pageContext = {} }) => {
 
   return (
     <div className={style.container}>
-      <div className={style.titleWrapper}>
+      <div className={style.titleWrapper} onClick={() => changePage("home")}>
         <p className={style.title}>Fit Challenge</p>
         <span className={style.subtitle}>Made by Roy Rodriguez</span>
       </div>

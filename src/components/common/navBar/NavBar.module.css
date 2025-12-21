@@ -17,6 +17,7 @@
 .titleWrapper {
   margin-left: 50px;
   position: relative;
+  cursor: pointer;
 }
 
 .title {

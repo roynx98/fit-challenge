@@ -45,14 +45,14 @@ export const ChallengesBare = ({
               <StatsCard
                 name="Challenge Progress"
                 value={`${Math.floor(challengeProgress * 100)}%`}
-                icon={getUrl("/icons/progress.svg")}
+                icon={getUrl("icons/progress.svg")}
               />
             </div>
             <div style={{ flex: 1 }}>
               <StatsCard
                 name="Calories burned"
                 value={calories}
-                icon={getUrl("/icons/calories.svg")}
+                icon={getUrl("icons/calories.svg")}
               />
             </div>
             <div style={{ flex: 1 }}>
