@@ -1,4 +1,4 @@
-import { compose, withProps } from "utils/hocs.utils";
+import { compose } from "utils/hocs.utils";
 import { withUse } from "hocs/withUse";
 import { UserContext } from "contexts/userContext";
 

@@ -10,7 +10,7 @@ import { AppContext } from "./AppContext";
 export const App = () => {
   // Use a transtions to change pages without blocking the UI, when the page content is heavy.
   // It'l trigger exra re-renders, but the main thread will stay responsive while the transition is ongoin, improginv UX.
-  const [_, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
 
   // // It's ok to re-render child components when the page or user changes, beacuse they should react to those changes.
   const [page, setPage] = useState("home");

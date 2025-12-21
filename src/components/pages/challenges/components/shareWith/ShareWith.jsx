@@ -34,7 +34,7 @@ export const SharedWithBare = ({ users, userContext, userData, challengeName, ch
   return (
     <DropDown items={items}>
       <Card>
-        <div className={style.label}>Shared with</div>
+        <div className={style.label}>Share with</div>
       </Card>
     </DropDown>
   );
