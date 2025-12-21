@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
-ENV PUBLIC_URL=fit-challenge
+# ENV PUBLIC_URL=/fit-challenge
 RUN npm run build
 
 FROM nginx:alpine

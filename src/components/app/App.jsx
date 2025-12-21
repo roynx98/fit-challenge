@@ -8,18 +8,18 @@ import style from "./App.module.css";
 import { AppContext } from "./AppContext";
 
 export const App = () => {
-  // Use a transtions to change pages without blocking the UI, when the page content is heavy.
-  // It'l trigger exra re-renders, but the main thread will stay responsive while the transition is ongoin, improginv UX.
+  // Use a transition to change pages without blocking the UI when the page content is heavy.
+  // It'll trigger extra re-renders, but the main thread will stay responsive while the transition is ongoing, improving UX.
   const [, startTransition] = useTransition();
 
-  // // It's ok to re-render child components when the page or user changes, beacuse they should react to those changes.
+  // It's ok to re-render child components when the page or user changes, because they should react to those changes.
   const [page, setPage] = useState("home");
   const [queryParms, setQueryParms] = useState({});
   const [userId, setUserId] = useState(1);
 
   const changePage = (newPage, params = {}) => {
     startTransition(() => {
-      // Bathch state updates to avoid multiple re-renders.
+      // Batch state updates to avoid multiple re-renders.
       setPage(newPage);
       setQueryParms(params);
     });
