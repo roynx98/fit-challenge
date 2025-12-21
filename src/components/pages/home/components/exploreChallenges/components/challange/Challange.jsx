@@ -26,7 +26,7 @@ export const BareChallange = ({
   return (
     <div
       className={styles.container}
-      style={{ backgroundImage: `url(${thumbnail})` }}
+      style={{ backgroundImage: getUrl(thumbnail) }}
     >
       <div className={styles.dataContainer}>
         <p className={styles.difficulty}>{difficulty}</p>
@@ -35,13 +35,13 @@ export const BareChallange = ({
         <div className={styles.infoContainer}>
           <span
             className={styles.withIcon}
-            style={{ backgroundImage: getUrl("/icons/calendar.svg") }}
+            style={{ backgroundImage: getUrl("icons/calendar.svg") }}
           >
             {dueDate}
           </span>
           <span
             className={styles.withIcon}
-            style={{ backgroundImage: getUrl("/icons/users.svg") }}
+            style={{ backgroundImage: getUrl("icons/users.svg") }}
           >
             {numberOfJoinedUsers} Joined
           </span>

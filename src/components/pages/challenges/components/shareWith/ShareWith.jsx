@@ -9,6 +9,7 @@ import { compose, withProps } from "utils/hocs.utils";
 import { showToast } from "utils/toast.utils";
 
 import style from "./ShareWith.module.css";
+import { getUrl } from "utils/url.utils";
 
 export const SharedWithBare = ({ users, userContext, userData, challengeName, challengeProgress }) => {
   const { userId } = userContext;
@@ -17,7 +18,7 @@ export const SharedWithBare = ({ users, userContext, userData, challengeName, ch
     .map((user) => ({
       content: user.name,
       avatar: user.avatar,
-      image: user.avatar,
+      image: getUrl(user.avatar, true),
       onClick: () => {
         notificationsStore.handlers.addNotification(
           userId,

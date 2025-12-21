@@ -9,7 +9,7 @@ export const ScoreStatsCardBare = ({ currentUserData }) => {
     <StatsCard
       name="Global Points"
       value={currentUserData.points}
-      icon={getUrl("/icons/score.svg")}
+      icon={getUrl("icons/score.svg")}
     />
   );
 };

@@ -3,6 +3,7 @@ import { withUse } from "hocs/withUse";
 import { UserContext } from "contexts/userContext";
 
 import styles from "./Podium.module.css";
+import { getUrl } from "utils/url.utils";
 
 export const PodiumBare = ({ topThree, userContext }) => {
   const currentUserId = userContext.userId;
@@ -20,7 +21,7 @@ export const PodiumBare = ({ topThree, userContext }) => {
             <div className={styles.avatarWrapper}>
               <div
                 className={styles.avatar}
-                style={{ backgroundImage: `url(${user.avatar})` }}
+                style={{ backgroundImage: getUrl(user.avatar) }}
               />
               <div className={styles.rank}>#{index + 1}</div>
             </div>

@@ -3,6 +3,7 @@ import { UserContext } from "contexts/userContext";
 import { Card } from "components/common/card";
 
 import styles from "./LeaderboardTable.module.css";
+import { getUrl } from "utils/url.utils";
 
 export const LeaderboardTable = ({ users }) => {
   const { userId } = use(UserContext);
@@ -27,7 +28,7 @@ export const LeaderboardTable = ({ users }) => {
               </div>
               <div className={styles.participantCell}>
                 <img
-                  src={user.avatar}
+                  src={getUrl(user.avatar, true)}
                   alt={user.name}
                   className={styles.tableAvatar}
                 />

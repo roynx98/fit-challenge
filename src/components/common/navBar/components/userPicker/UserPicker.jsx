@@ -4,6 +4,7 @@ import { withAllUsersData } from "hocs/withAllUsersData";
 import { withCurrentUserData } from "hocs/withCurrentUserData";
 
 import style from "./UserPicker.module.css";
+import { getUrl } from "utils/url.utils";
 
 export const UserPickerBare = ({
   changePage,
@@ -16,7 +17,7 @@ export const UserPickerBare = ({
     .map((user) => ({
       content: user.name,
       avatar: user.avatar,
-      image: user.avatar,
+      image: getUrl(user.avatar, true),
       onClick: () => {
         userContext.setUserId(user.id);
         changePage("home");
@@ -27,7 +28,7 @@ export const UserPickerBare = ({
     <DropDown items={items}>
       <div
         className={style.container}
-        style={{ backgroundImage: `url(${currentUserData.avatar})` }}
+        style={{ backgroundImage: getUrl(currentUserData.avatar) }}
       ></div>
     </DropDown>
   );
