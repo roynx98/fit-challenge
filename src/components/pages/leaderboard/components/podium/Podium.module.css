@@ -39,6 +39,15 @@
   justify-content: center;
 }
 
+@keyframes breathe {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.6), 0 0 80px rgba(255, 215, 0, 0.4);
+  }
+}
+
 .first {
   order: 2;
 
@@ -47,6 +56,7 @@
     height: 120px;
     border-color: #ffd700;
     box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.4);
+    animation: breathe 1s ease-in-out infinite;
   }
 
   .rank {
@@ -94,7 +104,6 @@
   font-weight: 600;
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .podium {
     gap: 12px;
